@@ -159,3 +159,15 @@ After configuration, verify in the backend module:
 ## Lizenz
 
 GPL-2.0-or-later
+
+## Frontend list of approved entries (since 13.0.0)
+
+powermail 13 removed its frontend plugin Pi2. This extension ships a replacement:
+content element **"Powermail: approved entries"** (CType `powermailmailapproval_list`), with a list view and a
+detail view that show only approved entries. The FlexForm uses Pi2's field names (`settings.flexform.*`).
+Search, edit, delete and export from Pi2 are not included. As in Pi2, the detail view is only shown to
+logged-in frontend users (it contains every field of the form); the "Details" link is hidden for everyone else.
+
+Upgrade from 12.x: the upgrade wizard `powermailPluginUpdater` (powermail's, replaced by this extension) moves
+Pi2 content elements (CType `powermail_pi2` or `list`/`powermail_pi2`) and the matching backend group
+permissions to the new content element, keeping their FlexForm. It then runs powermail's own migration.

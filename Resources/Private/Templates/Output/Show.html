@@ -1,0 +1,24 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Default" />
+
+<f:section name="main">
+	<div class="powermail_frontend show">
+		<table class="table table-striped table-hover table-responsive">
+			<f:for each="{fields}" as="field">
+				<f:for each="{mail.answers}" as="answer">
+					<f:if condition="{answer.field.uid} == {field.uid}">
+						<tr>
+							<td><strong>{field.title}</strong></td>
+							<td><f:render partial="Output/Answer" arguments="{answer: answer}" /></td>
+						</tr>
+					</f:if>
+				</f:for>
+			</f:for>
+		</table>
+
+		<f:link.page pageUid="{listPid}" class="powermail_frontend_back">
+			<f:translate key="LLL:EXT:powermail/Resources/Private/Language/locallang.xlf:Back" default="Back" />
+		</f:link.page>
+	</div>
+</f:section>
+</html>

@@ -1,10 +1,55 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <xliff version="1.0">
-    <file source-language="en" datatype="plaintext" original="messages" date="2026-01-08T15:53:00Z" product-name="powermail_mailapproval">
+    <file source-language="en" datatype="plaintext" original="messages" date="2026-12-08T12:00:00Z" product-name="powermail_mailapproval">
         <header/>
         <body>
             <trans-unit id="tx_powermail_domain_model_mail.approved">
                 <source>Approved</source>
+            </trans-unit>
+            <trans-unit id="plugin.list.title">
+                <source>Powermail: approved entries</source>
+            </trans-unit>
+            <trans-unit id="plugin.list.description">
+                <source>List and detail view of approved powermail entries (replaces the powermail frontend plugin)</source>
+            </trans-unit>
+            <trans-unit id="flexform.main">
+                <source>Main settings</source>
+            </trans-unit>
+            <trans-unit id="flexform.main.form">
+                <source>Form</source>
+            </trans-unit>
+            <trans-unit id="flexform.main.pid">
+                <source>Storage page of the entries (empty: all)</source>
+            </trans-unit>
+            <trans-unit id="flexform.list">
+                <source>List view</source>
+            </trans-unit>
+            <trans-unit id="flexform.list.fields">
+                <source>Columns</source>
+            </trans-unit>
+            <trans-unit id="flexform.list.delta">
+                <source>Only entries younger than (seconds, 0 = all)</source>
+            </trans-unit>
+            <trans-unit id="flexform.list.limit">
+                <source>Maximum number of entries (0 = all)</source>
+            </trans-unit>
+            <trans-unit id="flexform.list.pid">
+                <source>Page with the list view (empty: current page)</source>
+            </trans-unit>
+            <trans-unit id="flexform.single">
+                <source>Detail view</source>
+            </trans-unit>
+            <trans-unit id="flexform.single.fields">
+                <source>Fields</source>
+            </trans-unit>
+            <trans-unit id="flexform.single.activateLink">
+                <source>Link to the detail view (only visible for logged-in frontend users)</source>
+            </trans-unit>
+            <trans-unit id="flexform.single.pid">
+                <source>Page with the detail view (empty: current page)</source>
+            </trans-unit>
+            <trans-unit id="flexform.fields.description">
+                <source>Empty: all fields of the form</source>
             </trans-unit>
         </body>
     </file>

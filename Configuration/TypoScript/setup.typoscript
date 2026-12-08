@@ -34,12 +34,3 @@ module.tx_powermailmailapproval {
         itemsPerPage = 20
     }
 }
-
-# Override powermail_pi2 template to use our custom List.html
-plugin.tx_powermail {
-    view {
-        templateRootPaths {
-            10 = EXT:powermail_mailapproval/Resources/Private/Templates/
-        }
-    }
-}

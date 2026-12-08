@@ -1,0 +1,11 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:vh="http://typo3.org/ns/In2code/Powermail/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<f:comment>One answer: 0 string, 1 array, 2 date (formatted by the model), 3 upload</f:comment>
+<f:switch expression="{answer.valueType}">
+	<f:case value="1"><vh:string.implodeField objects="{answer.value}" separator=", " /></f:case>
+	<f:case value="2">{answer.value}</f:case>
+	<f:case value="3"><f:for each="{answer.value}" as="file" iteration="i">{file}<f:if condition="{i.isLast}"><f:else>, </f:else></f:if></f:for></f:case>
+	<f:defaultCase><f:format.nl2br>{answer.value}</f:format.nl2br></f:defaultCase>
+</f:switch>
+</html>

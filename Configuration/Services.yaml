@@ -6,12 +6,15 @@ services:
 
   Taketool\PowermailMailapproval\:
     resource: '../Classes/*'
+    exclude: '../Classes/Domain/Model/*'
 
   Taketool\PowermailMailapproval\Controller\ApprovalController:
     tags: ['backend.controller']
 
-
-  # Frontend list/export only shows approved entries
-  In2code\Powermail\Domain\Repository\MailRepository:
-    alias: Taketool\PowermailMailapproval\Domain\Repository\MailRepository
+  # powermail's plugin wizard would empty the Pi2 content elements; ours migrates them first
+  In2code\Powermail\Update\PowermailPluginUpdater:
+    class: Taketool\PowermailMailapproval\Updates\PowermailPluginUpdater
     public: true
+    tags:
+      - name: install.upgradewizard
+        identifier: powermailPluginUpdater

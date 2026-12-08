@@ -1,12 +1,15 @@
 {
   "name": "taketool/powermail-mailapproval",
   "type": "typo3-cms-extension",
-  "description": "Backend module for approving powermail submissions",
+  "description": "Backend module for approving powermail submissions, frontend list of approved submissions",
   "license": "GPL-2.0-or-later",
   "require": {
-    "typo3/cms-core": "^12.4",
-    "typo3/cms-backend": "^12.4",
-    "in2code/powermail": "^12.5"
+    "php": "^8.2",
+    "typo3/cms-core": "^13.4",
+    "typo3/cms-backend": "^13.4",
+    "typo3/cms-extbase": "^13.4",
+    "typo3/cms-fluid": "^13.4",
+    "in2code/powermail": "^13.4"
   },
   "autoload": {
     "psr-4": {
@@ -16,6 +19,9 @@
   "extra": {
     "typo3/cms": {
       "extension-key": "powermail_mailapproval"
+    },
+    "branch-alias": {
+      "dev-typo3-13": "13.0.x-dev"
     }
   },
   "config": {

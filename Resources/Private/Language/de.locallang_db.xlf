@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<xliff version="1.0">
+    <file source-language="en" target-language="de" datatype="plaintext" original="messages" date="2026-12-08T12:00:00Z" product-name="powermail_mailapproval">
+        <header/>
+        <body>
+            <trans-unit id="tx_powermail_domain_model_mail.approved" approved="yes">
+                <source>Approved</source>
+                <target>Freigegeben</target>
+            </trans-unit>
+            <trans-unit id="plugin.list.title" approved="yes">
+                <source>Powermail: approved entries</source>
+                <target>Powermail: freigegebene Einträge</target>
+            </trans-unit>
+            <trans-unit id="plugin.list.description" approved="yes">
+                <source>List and detail view of approved powermail entries (replaces the powermail frontend plugin)</source>
+                <target>Liste und Detailansicht freigegebener Powermail-Einträge (ersetzt das Powermail-Frontend-Plugin)</target>
+            </trans-unit>
+            <trans-unit id="flexform.main" approved="yes">
+                <source>Main settings</source>
+                <target>Allgemein</target>
+            </trans-unit>
+            <trans-unit id="flexform.main.form" approved="yes">
+                <source>Form</source>
+                <target>Formular</target>
+            </trans-unit>
+            <trans-unit id="flexform.main.pid" approved="yes">
+                <source>Storage page of the entries (empty: all)</source>
+                <target>Speicherort der Einträge (leer: alle)</target>
+            </trans-unit>
+            <trans-unit id="flexform.list" approved="yes">
+                <source>List view</source>
+                <target>Listenansicht</target>
+            </trans-unit>
+            <trans-unit id="flexform.list.fields" approved="yes">
+                <source>Columns</source>
+                <target>Spalten</target>
+            </trans-unit>
+            <trans-unit id="flexform.list.delta" approved="yes">
+                <source>Only entries younger than (seconds, 0 = all)</source>
+                <target>Nur Einträge jünger als (Sekunden, 0 = alle)</target>
+            </trans-unit>
+            <trans-unit id="flexform.list.limit" approved="yes">
+                <source>Maximum number of entries (0 = all)</source>
+                <target>Maximale Anzahl Einträge (0 = alle)</target>
+            </trans-unit>
+            <trans-unit id="flexform.list.pid" approved="yes">
+                <source>Page with the list view (empty: current page)</source>
+                <target>Seite mit der Listenansicht (leer: aktuelle Seite)</target>
+            </trans-unit>
+            <trans-unit id="flexform.single" approved="yes">
+                <source>Detail view</source>
+                <target>Detailansicht</target>
+            </trans-unit>
+            <trans-unit id="flexform.single.fields" approved="yes">
+                <source>Fields</source>
+                <target>Felder</target>
+            </trans-unit>
+            <trans-unit id="flexform.single.activateLink" approved="yes">
+                <source>Link to the detail view (only visible for logged-in frontend users)</source>
+                <target>Link zur Detailansicht (nur für angemeldete Frontend-Benutzer)</target>
+            </trans-unit>
+            <trans-unit id="flexform.single.pid" approved="yes">
+                <source>Page with the detail view (empty: current page)</source>
+                <target>Seite mit der Detailansicht (leer: aktuelle Seite)</target>
+            </trans-unit>
+            <trans-unit id="flexform.fields.description" approved="yes">
+                <source>Empty: all fields of the form</source>
+                <target>Leer: alle Felder des Formulars</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>
