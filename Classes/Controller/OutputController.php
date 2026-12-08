@@ -9,7 +9,6 @@ use Psr\Http\Message\ResponseInterface;
 use Taketool\PowermailMailapproval\Domain\Repository\MailRepository;
 use TYPO3\CMS\Core\Context\Context;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
-use TYPO3\CMS\Extbase\Http\ForwardResponse;
 use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
 
 /**
@@ -28,9 +27,17 @@ class OutputController extends ActionController
         private readonly Context $context,
     ) {}
 
+    /**
+     * An element whose list view lives on another page (a detail-only element) redirects there:
+     * it must not render a list with its own field settings (empty = all fields, incl. personal data)
+     */
     public function listAction(): ResponseInterface
     {
         $flexform = $this->getFlexformSettings();
+        $listPid = (int)($flexform['list']['pid'] ?? 0);
+        if ($listPid > 0 && $listPid !== $this->getCurrentPageId()) {
+            return $this->redirectToListPage($listPid);
+        }
         $this->view->assignMultiple([
             'mails' => $this->mailRepository->findApprovedBySettings($flexform),
             'fields' => $this->getFields((string)($flexform['list']['fields'] ?? ''), $flexform),
@@ -40,14 +47,15 @@ class OutputController extends ActionController
     }
 
     /**
-     * As in powermail's Pi2: details only for logged-in frontend users, everyone else sees the list
+     * As in powermail's Pi2: details only for logged-in frontend users.
+     * Everyone else, and unknown or unapproved entries, go to the list page.
      */
     public function showAction(int $mail = 0): ResponseInterface
     {
         $flexform = $this->getFlexformSettings();
         $record = $mail > 0 ? $this->mailRepository->findApprovedByUid($mail, $flexform) : null;
         if ($record === null || !$this->isDetailAllowed()) {
-            return new ForwardResponse('list');
+            return $this->redirectToListPage((int)($flexform['list']['pid'] ?? 0) ?: $this->getCurrentPageId());
         }
         $this->view->assignMultiple([
             'mail' => $record,
@@ -74,9 +82,23 @@ class OutputController extends ActionController
         return $this->fieldRepository->findByUids($uids);
     }
 
+    private function getCurrentPageId(): int
+    {
+        return (int)($this->request->getAttribute('routing')?->getPageId() ?? 0);
+    }
+
+    /**
+     * Plain page link: drops the plugin arguments, so a detail request on the list page shows the list
+     */
+    private function redirectToListPage(int $pageId): ResponseInterface
+    {
+        $uri = $this->uriBuilder->reset()->setTargetPageUid($pageId)->setCreateAbsoluteUri(true)->build();
+        return $this->redirectToUri($uri, 303);
+    }
+
     private function assignPids(array $flexform): void
     {
-        $currentPage = (int)($this->request->getAttribute('routing')?->getPageId() ?? 0);
+        $currentPage = $this->getCurrentPageId();
         $this->view->assignMultiple([
             'singlePid' => (int)($flexform['single']['pid'] ?? 0) ?: $currentPage,
             'listPid' => (int)($flexform['list']['pid'] ?? 0) ?: $currentPage,
