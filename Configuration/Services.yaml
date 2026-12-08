@@ -11,6 +11,10 @@ services:
   Taketool\PowermailMailapproval\Controller\ApprovalController:
     tags: ['backend.controller']
 
+  # itemsProcFunc: the form engine instantiates it via GeneralUtility::makeInstance(), which needs a public service
+  Taketool\PowermailMailapproval\Tca\FieldSelection:
+    public: true
+
   # powermail's plugin wizard would empty the Pi2 content elements; ours migrates them first
   In2code\Powermail\Update\PowermailPluginUpdater:
     class: Taketool\PowermailMailapproval\Updates\PowermailPluginUpdater
